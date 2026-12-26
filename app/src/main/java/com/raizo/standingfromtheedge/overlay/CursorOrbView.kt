@@ -131,6 +131,7 @@ class CursorOrbView(
                 dragMoved = false
                 downTime = System.currentTimeMillis()
                 animate().alpha(0.96f).setDuration(90L).start()
+                controller.onPointerPressChanged(true)
                 invalidate()
                 handler.postDelayed(longPressRunnable, 460L)
                 return true
@@ -151,7 +152,7 @@ class CursorOrbView(
 
                 // Smooth non-linear acceleration: fine precision on slow moves,
                 // long effortless reach across the whole screen on fast flicks.
-                val boost = (1f + (stepMag / (10f * density)).coerceIn(0f, 1.8f).pow(1.2f))
+                val boost = (1f + (stepMag / (9f * density)).coerceIn(0f, 2.2f).pow(1.15f))
                 val dx = rawDx * boost
                 val dy = rawDy * boost
 
@@ -170,6 +171,7 @@ class CursorOrbView(
             MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                 handler.removeCallbacks(longPressRunnable)
                 pressed = false
+                controller.onPointerPressChanged(false)
                 val now = System.currentTimeMillis()
                 val elapsed = now - downTime
                 if (event.actionMasked == MotionEvent.ACTION_UP) {

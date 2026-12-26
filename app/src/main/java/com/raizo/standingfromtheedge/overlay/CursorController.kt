@@ -104,6 +104,11 @@ object CursorController {
         scheduleAutoHide()
     }
 
+    /** Shows the grabbing hand on the pointer while the user presses the orb. */
+    fun onPointerPressChanged(pressed: Boolean) {
+        cursorView?.setHandActive(pressed)
+    }
+
     private fun canShow(context: Context): Boolean {
         val enabled = SettingsStore.get().settings.masterEnabled
         val permitted = runCatching { Settings.canDrawOverlays(context) }.getOrDefault(false)
@@ -140,6 +145,11 @@ object CursorController {
         }
     }
 
+    /**
+     * Old-style activation dot: a tiny anchor point with a close (X) button
+     * above it — touching the dot (or anywhere nearby) wakes the pointer, then
+     * sliding the finger anywhere moves the cursor remotely.
+     */
     private fun showOrbWindows() {
         if (orbView != null) return
         val application = app ?: return
@@ -151,7 +161,7 @@ object CursorController {
         // trackpadEnabled repurposed as "subtle ghost orb" when false vs standard pearl when true
         val subtleGhost = !SettingsStore.get().settings.cursor.trackpadEnabled
 
-        val orbSize = (54f * density).toInt()
+        val orbSize = (64f * density).toInt()
         val orbLeft = (w - orbSize - 18f * density).toInt().coerceAtLeast(0)
         val orbTop = (h - kbd - orbSize - 88f * density).toInt().coerceAtLeast(0)
 
@@ -169,7 +179,7 @@ object CursorController {
             windowAnimations = 0
         }
 
-        val closeSize = (28f * density).toInt()
+        val closeSize = (32f * density).toInt()
         val close = CloseButtonView(application) { hideAll() }
         val closeLp = WindowManager.LayoutParams(
             closeSize, closeSize, WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
@@ -231,7 +241,10 @@ object CursorController {
         val settings = SettingsStore.get().settings.cursor
         if (settings.realMouseInjection && ShizukuBridge.isReady()) {
             injectAsync { ShizukuBridge.clickAt(cursorX, cursorY) }
-        } else {
+        }
+        // Always run the accessibility tap as well — when Shizuku is not bound it
+        // is the primary click path; when it is, the two are merged by the system.
+        if (!settings.realMouseInjection || !ShizukuBridge.isReady()) {
             EdgeAccessibilityService.instance?.tapAt(cursorX, cursorY, false)
         }
         scheduleAutoHide()

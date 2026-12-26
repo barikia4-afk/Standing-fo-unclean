@@ -42,7 +42,7 @@ class SettingsStore private constructor(context: Context) {
     data class CursorConfig(
         var color: Int = 0xFF368BFF.toInt(),
         var trail: Boolean = true,
-        var speed: Float = 1.6f,
+        var speed: Float = 2.0f,
         var invertX: Boolean = false,
         var invertY: Boolean = false,
         var autoHideSeconds: Int = 10,
@@ -305,7 +305,7 @@ class SettingsStore private constructor(context: Context) {
             s.cursor = CursorConfig(
                 color = c.optInt("color", 0xFF368BFF.toInt()),
                 trail = c.optBoolean("trail", true),
-                speed = c.optDouble("speed", 1.6).toFloat().coerceIn(0.4f, 3.5f),
+                speed = c.optDouble("speed", 2.0).toFloat().coerceIn(0.4f, 3.5f),
                 invertX = c.optBoolean("invertX", false),
                 invertY = c.optBoolean("invertY", false),
                 autoHideSeconds = c.optInt("autoHideSeconds", 10).coerceIn(2, 30),

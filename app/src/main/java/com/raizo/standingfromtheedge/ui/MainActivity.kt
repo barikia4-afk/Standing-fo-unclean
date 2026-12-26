@@ -288,7 +288,7 @@ class MainActivity : Activity() {
             refreshShizuku()
         }
         findViewById<Button>(R.id.shizukuOpen).setOnClickListener {
-            val launch = packageManager.getLaunchIntentForPackage("moe.shizuku.privileged.api")
+            val launch = ShizukuBridge.openManagerIntent(packageManager)
             if (launch != null) startActivity(launch)
             else toast("Shizuku manager is not installed")
         }

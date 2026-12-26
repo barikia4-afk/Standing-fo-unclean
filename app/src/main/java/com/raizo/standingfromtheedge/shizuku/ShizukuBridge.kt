@@ -24,7 +24,14 @@ import java.util.concurrent.Executors
 object ShizukuBridge {
     enum class Status { NOT_INSTALLED, NOT_RUNNING, DENIED, GRANTED, DISCONNECTED }
 
-    private const val SHIZUKU_MANAGER_PACKAGE = "moe.shizuku.privileged.api"
+    // Any Shizuku-compatible manager: the official app, Shizuku Next, Sui, or
+    // vendor forks — they all expose the same binder, so no single package check.
+    private val SHIZUKU_MANAGER_PACKAGES = listOf(
+        "moe.shizuku.privileged.api",
+        "moe.shizuku.privileged.api.next",
+        "moe.shizuku.manager",
+        "rikka.sui"
+    )
     private const val REQUEST_CODE = 7421
     private val mainHandler = Handler(Looper.getMainLooper())
     private val executor = Executors.newSingleThreadExecutor()
@@ -46,15 +53,18 @@ object ShizukuBridge {
     }
 
     fun status(context: Context): Status {
-        val installed = runCatching {
-            context.packageManager.getPackageInfo(SHIZUKU_MANAGER_PACKAGE, 0)
-        }.isSuccess
+        // The binder is the single source of truth: any manager flavor (original,
+        // Shizuku Next, Sui, wireless ADB) answers pingBinder when alive, so we
+        // only fall back to package checks to tell "not installed" vs "not running".
         val alive = runCatching { Shizuku.pingBinder() }.getOrDefault(false)
         if (!alive) {
+            val installed = SHIZUKU_MANAGER_PACKAGES.any { pkg ->
+                runCatching { context.packageManager.getPackageInfo(pkg, 0) }.isSuccess
+            }
             return when {
-                !installed -> Status.NOT_INSTALLED
-                disconnectedAfterDeath -> Status.DISCONNECTED
-                else -> Status.NOT_RUNNING
+                installed && disconnectedAfterDeath -> Status.DISCONNECTED
+                installed -> Status.NOT_RUNNING
+                else -> Status.NOT_INSTALLED
             }
         }
         disconnectedAfterDeath = false
@@ -75,6 +85,14 @@ object ShizukuBridge {
         if (runCatching { Shizuku.pingBinder() }.getOrDefault(false)) {
             runCatching { Shizuku.requestPermission(REQUEST_CODE) }
         }
+    }
+
+    /** Launch intent for any installed Shizuku-compatible manager app. */
+    fun openManagerIntent(pm: PackageManager): Intent? {
+        for (pkg in SHIZUKU_MANAGER_PACKAGES) {
+            runCatching { pm.getLaunchIntentForPackage(pkg) }.getOrNull()?.let { return it }
+        }
+        return null
     }
 
     /** Starts observing binder and permission changes; safe to call multiple times. */
