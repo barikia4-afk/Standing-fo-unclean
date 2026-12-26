@@ -28,11 +28,12 @@ class CloseButtonView(
         val r = minOf(width, height) * (if (pressed) 0.5f else 0.42f)
         fill.color = if (pressed) 0xFFFF5C72.toInt() else 0xE6E2384B.toInt()
         canvas.drawCircle(cx, cy, r, fill)
-        stroke.color = if (pressed) Color.WHITE else 0x88FFFFFF
+        stroke.color = if (pressed) Color.WHITE else 0x88FFFFFF.toInt()
         stroke.strokeWidth = 1.2f * density
         canvas.drawCircle(cx, cy, r, stroke)
         cross.color = Color.WHITE
-        cross.strokeWidth = (if (pressed) 2.1f else 1.8f) * density
+        val crossW = if (pressed) 2.1f else 1.8f
+        cross.strokeWidth = crossW * density
         val arm = r * 0.36f
         canvas.drawLine(cx - arm, cy - arm, cx + arm, cy + arm, cross)
         canvas.drawLine(cx + arm, cy - arm, cx - arm, cy + arm, cross)
