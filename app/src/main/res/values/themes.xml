@@ -1,0 +1,125 @@
+<resources>
+    <!-- Default: Modern Blue — deep midnight navy paired with electric blue & cyan glass. -->
+    <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="raizoBackground">#0A1228</item>
+        <item name="raizoSurface">#131F3D</item>
+        <item name="raizoBorder">#294173</item>
+        <item name="raizoText">#F1F6FF</item>
+        <item name="raizoMuted">#8CA5D1</item>
+        <item name="raizoAccent">#368BFF</item>
+        <item name="raizoCardDrawable">@drawable/card_bg</item>
+        <item name="raizoButtonDrawable">@drawable/btn_primary</item>
+        <item name="raizoInputDrawable">@drawable/input_bg</item>
+        <item name="android:windowBackground">?attr/raizoBackground</item>
+        <item name="android:colorAccent">?attr/raizoAccent</item>
+        <item name="android:textColorPrimary">?attr/raizoText</item>
+        <item name="android:textColorSecondary">?attr/raizoMuted</item>
+        <item name="android:statusBarColor">#0A1228</item>
+        <item name="android:navigationBarColor">#0A1228</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- Wabi Glass: ultra-clean frosted porcelain glass with crisp blue-slate edges. -->
+    <style name="AppTheme.Glass" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="raizoBackground">#EDF1F7</item>
+        <item name="raizoSurface">#FFFFFF</item>
+        <item name="raizoBorder">#C9D5E6</item>
+        <item name="raizoText">#16243A</item>
+        <item name="raizoMuted">#5B6F8C</item>
+        <item name="raizoAccent">#2678F2</item>
+        <item name="raizoCardDrawable">@drawable/card_bg_glass</item>
+        <item name="raizoButtonDrawable">@drawable/btn_primary</item>
+        <item name="raizoInputDrawable">@drawable/input_bg</item>
+        <item name="android:windowBackground">?attr/raizoBackground</item>
+        <item name="android:colorAccent">?attr/raizoAccent</item>
+        <item name="android:textColorPrimary">?attr/raizoText</item>
+        <item name="android:statusBarColor">#EDF1F7</item>
+        <item name="android:navigationBarColor">#EDF1F7</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <!-- Noir: sleek dark infographic surface with luminous cyan-gold accents. -->
+    <style name="AppTheme.Noir" parent="android:style/Theme.Material.NoActionBar">
+        <item name="raizoBackground">#111318</item>
+        <item name="raizoSurface">#1C2029</item>
+        <item name="raizoBorder">#343C4F</item>
+        <item name="raizoText">#F3F5FA</item>
+        <item name="raizoMuted">#9AA4B8</item>
+        <item name="raizoAccent">#48C9FF</item>
+        <item name="raizoCardDrawable">@drawable/card_bg</item>
+        <item name="raizoButtonDrawable">@drawable/btn_primary</item>
+        <item name="raizoInputDrawable">@drawable/input_bg</item>
+        <item name="android:windowBackground">?attr/raizoBackground</item>
+        <item name="android:colorAccent">?attr/raizoAccent</item>
+        <item name="android:textColorPrimary">?attr/raizoText</item>
+        <item name="android:statusBarColor">#111318</item>
+        <item name="android:navigationBarColor">#111318</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- Expressive: bold vibrant coral-sunset Material 3 light theme. -->
+    <style name="AppTheme.Expressive" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="raizoBackground">#FBF2EE</item>
+        <item name="raizoSurface">#FFFFFF</item>
+        <item name="raizoBorder">#EDC7BA</item>
+        <item name="raizoText">#3A1E15</item>
+        <item name="raizoMuted">#8A5241</item>
+        <item name="raizoAccent">#E55934</item>
+        <item name="raizoCardDrawable">@drawable/card_bg_glass</item>
+        <item name="raizoButtonDrawable">@drawable/btn_primary</item>
+        <item name="raizoInputDrawable">@drawable/input_bg</item>
+        <item name="android:windowBackground">?attr/raizoBackground</item>
+        <item name="android:colorAccent">?attr/raizoAccent</item>
+        <item name="android:textColorPrimary">?attr/raizoText</item>
+        <item name="android:statusBarColor">#FBF2EE</item>
+        <item name="android:navigationBarColor">#FBF2EE</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <!-- Dot: clean warm cream & espresso dot-matrix style (legacy NavBarPlus look). -->
+    <style name="AppTheme.Dot" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="raizoBackground">#EFE6D9</item>
+        <item name="raizoSurface">#FCF7F0</item>
+        <item name="raizoBorder">#C8B29A</item>
+        <item name="raizoText">#4A3227</item>
+        <item name="raizoMuted">#755B4A</item>
+        <item name="raizoAccent">#8D5836</item>
+        <item name="raizoCardDrawable">@drawable/card_bg_dot</item>
+        <item name="raizoButtonDrawable">@drawable/btn_primary</item>
+        <item name="raizoInputDrawable">@drawable/input_bg</item>
+        <item name="android:windowBackground">?attr/raizoBackground</item>
+        <item name="android:colorAccent">?attr/raizoAccent</item>
+        <item name="android:textColorPrimary">?attr/raizoText</item>
+        <item name="android:statusBarColor">#EFE6D9</item>
+        <item name="android:navigationBarColor">#EFE6D9</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <!-- Retro: sharp crisp tactile aesthetic. -->
+    <style name="AppTheme.Retro" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="raizoBackground">#E8D8B5</item>
+        <item name="raizoSurface">#F7ECCF</item>
+        <item name="raizoBorder">#4A3B2D</item>
+        <item name="raizoText">#30241A</item>
+        <item name="raizoMuted">#6B5642</item>
+        <item name="raizoAccent">#BA5628</item>
+        <item name="raizoCardDrawable">@drawable/card_bg_sharp</item>
+        <item name="raizoButtonDrawable">@drawable/btn_sharp</item>
+        <item name="raizoInputDrawable">@drawable/input_sharp</item>
+        <item name="android:windowBackground">?attr/raizoBackground</item>
+        <item name="android:colorAccent">?attr/raizoAccent</item>
+        <item name="android:textColorPrimary">?attr/raizoText</item>
+        <item name="android:statusBarColor">#E8D8B5</item>
+        <item name="android:navigationBarColor">#E8D8B5</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <!-- Modern Blue entry splash screen shown on launch. -->
+    <style name="EntryTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/entry_bg</item>
+        <item name="android:statusBarColor">@color/entry_bg</item>
+        <item name="android:navigationBarColor">@color/entry_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+</resources>

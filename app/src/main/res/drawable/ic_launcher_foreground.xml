@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Subtle elevated dark navy rounded square frame inside the safe zone -->
+    <path android:pathData="M34,20 L74,20 C81.7,20 88,26.3 88,34 L88,74 C88,81.7 81.7,88 74,88 L34,88 C26.3,88 20,81.7 20,74 L20,34 C20,26.3 26.3,20 34,20 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="22"
+                android:startY="20"
+                android:endX="86"
+                android:endY="88">
+                <item android:offset="0.0" android:color="#1A2E66" />
+                <item android:offset="0.5" android:color="#101E46" />
+                <item android:offset="1.0" android:color="#0A132E" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M34,20.8 L74,20.8 C81.3,20.8 87.2,26.7 87.2,34 L87.2,74 C87.2,81.3 81.3,87.2 74,87.2 L34,87.2 C26.7,87.2 20.8,81.3 20.8,74 L20.8,34 C20.8,26.7 26.7,20.8 34,20.8 Z"
+        android:strokeWidth="1.2"
+        android:strokeColor="#3868B8FF" />
+
+    <!-- Modern Blue dual-wing / dynamic S curved gradient emblem -->
+    <!-- Upper-left swept blue blade -->
+    <path android:pathData="M59,28 C51,32 41,38 37,46 C34,52 38,57 45,57 C52,57 56,52 57,46 C58,41 59,35 59,28 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="36"
+                android:startY="54"
+                android:endX="59"
+                android:endY="28">
+                <item android:offset="0.0" android:color="#124CE8" />
+                <item android:offset="0.55" android:color="#2E86FF" />
+                <item android:offset="1.0" android:color="#6CD4FF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Soft highlight ridge along upper blade -->
+    <path
+        android:pathData="M43,53 C40,49 44,41 56,32 C54,40 52,47 48,52 Z"
+        android:fillColor="#44B8F0FF" />
+
+    <!-- Lower-right swept cyan-blue blade -->
+    <path android:pathData="M49,80 C57,76 67,70 71,62 C74,56 70,51 63,51 C56,51 52,56 51,62 C50,67 49,73 49,80 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="72"
+                android:startY="54"
+                android:endX="49"
+                android:endY="80">
+                <item android:offset="0.0" android:color="#A6ECFF" />
+                <item android:offset="0.48" android:color="#49A8FF" />
+                <item android:offset="1.0" android:color="#1652E6" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Luminous center bevel accent -->
+    <path
+        android:pathData="M65,55 C68,59 64,67 52,76 C54,68 56,61 60,56 Z"
+        android:fillColor="#38FFFFFF" />
+</vector>

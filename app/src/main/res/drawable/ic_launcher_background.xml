@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Deep midnight navy backdrop matching the Modern Blue Gradient App Logo -->
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="54"
+                android:centerY="46"
+                android:gradientRadius="78">
+                <item android:offset="0.0" android:color="#152B61" />
+                <item android:offset="0.55" android:color="#0C1736" />
+                <item android:offset="1.0" android:color="#070D21" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Soft inner ambient glow behind the squircle mark -->
+    <path android:pathData="M54,54m-42,0a42,42 0,1 1,84 0a42,42 0,1 1,-84 0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="54"
+                android:centerY="50"
+                android:gradientRadius="42">
+                <item android:offset="0.0" android:color="#402C7EFF" />
+                <item android:offset="0.65" android:color="#121849B0" />
+                <item android:offset="1.0" android:color="#00070D21" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

@@ -1,0 +1,9 @@
+build/
+.gradle/
+local.properties
+*.apk
+*.aab
+*.zip
+*.tar.gz
+*.7z
+.DS_Store

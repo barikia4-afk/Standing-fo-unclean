@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="14dp"
+        android:paddingTop="6dp"
+        android:paddingRight="14dp"
+        android:paddingBottom="18dp">
+
+        <!-- Hero quick-actions card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?attr/raizoCardDrawable"
+            android:orientation="vertical">
+
+            <TextView style="@style/SectionLabel" android:text="@string/quick_actions_label" />
+            <TextView
+                style="@style/CardBody"
+                android:layout_marginTop="4dp"
+                android:text="@string/master_hint" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/quickCursorBtn"
+                    style="@style/SmallButton"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="@string/quick_test_cursor" />
+
+                <Button
+                    android:id="@+id/quickA11yPopup"
+                    style="@style/TonalButton"
+                    android:layout_width="0dp"
+                    android:layout_marginLeft="8dp"
+                    android:layout_weight="1"
+                    android:text="@string/a11y_popup_btn" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Dedicated Accessibility control card with status badge & popup trigger -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="?attr/raizoCardDrawable"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:contentDescription="@string/perm_accessibility"
+                    android:src="@drawable/ic_accessibility"
+                    android:tint="?attr/raizoAccent" />
+
+                <TextView
+                    style="@style/CardTitle"
+                    android:layout_width="0dp"
+                    android:layout_marginLeft="10dp"
+                    android:layout_weight="1"
+                    android:text="@string/perm_accessibility" />
+
+                <TextView
+                    android:id="@+id/a11yState"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/badge_warn"
+                    android:paddingLeft="10dp"
+                    android:paddingTop="4dp"
+                    android:paddingRight="10dp"
+                    android:paddingBottom="4dp"
+                    android:text="@string/a11y_off"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/CardBody"
+                android:layout_marginTop="8dp"
+                android:text="@string/a11y_card_desc" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/openA11y"
+                    style="@style/SmallButton"
+                    android:text="@string/a11y_open" />
+
+                <Button
+                    android:id="@+id/openAppDetails"
+                    style="@style/TonalButton"
+                    android:layout_marginLeft="8dp"
+                    android:text="@string/open_app_details" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Permission checklist card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="?attr/raizoCardDrawable"
+            android:orientation="vertical">
+
+            <TextView style="@style/CardTitle" android:text="@string/permissions_title" />
+            <LinearLayout
+                android:id="@+id/permissionList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="vertical" />
+        </LinearLayout>
+
+        <!-- Shizuku optional bridge card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="?attr/raizoCardDrawable"
+            android:orientation="vertical">
+
+            <TextView style="@style/CardTitle" android:text="@string/shizuku_title" />
+            <TextView
+                android:id="@+id/shizukuStatus"
+                style="@style/CardBody"
+                android:layout_marginTop="6dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/shizukuGrant"
+                    style="@style/SmallButton"
+                    android:text="@string/shizuku_request" />
+
+                <Button
+                    android:id="@+id/shizukuOpen"
+                    style="@style/TonalButton"
+                    android:layout_marginLeft="8dp"
+                    android:text="@string/shizuku_open" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Sideload tip card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="?attr/raizoCardDrawable"
+            android:orientation="vertical">
+
+            <TextView style="@style/CardTitle" android:text="@string/restricted_title" />
+            <TextView
+                style="@style/CardBody"
+                android:layout_marginTop="6dp"
+                android:text="@string/restricted_desc" />
+        </LinearLayout>
+
+        <!-- Diagnostics card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="?attr/raizoCardDrawable"
+            android:orientation="vertical">
+
+            <Button
+                android:id="@+id/testButton"
+                style="@style/TonalButton"
+                android:text="@string/run_self_test" />
+            <TextView
+                android:id="@+id/testResult"
+                style="@style/CardBody"
+                android:layout_marginTop="8dp"
+                android:fontFamily="monospace" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
