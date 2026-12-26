@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Standing From The Edge — تحميل التطبيق</title>
+  <style>
+    :root {
+      --bg: #0A1228;
+      --surface: #131F3D;
+      --border: #294173;
+      --text: #F1F6FF;
+      --muted: #8CA5D1;
+      --accent: #368BFF;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      line-height: 1.6;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px 32px;
+      max-width: 460px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .icon {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 20px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, var(--accent), #67D4FF);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      color: #fff;
+    }
+    h1 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+    .sub { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 14px 34px;
+      border-radius: 12px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(54, 139, 255, 0.4);
+    }
+    .hint { color: var(--muted); font-size: 12.5px; margin-top: 22px; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="icon">&#9881;</div>
+    <h1>Standing From The Edge</h1>
+    <p class="sub">أداة الماوس والقوائم الدائرية على حواف الشاشة — الصفحة مخصصة لتحميل أحدث نسخة من التطبيق بصيغة APK.</p>
+    <a class="btn" href="https://github.com/">تحميل أحدث إصدار (APK)</a>
+    <p class="hint">من صفحة الإصدارات (Releases) في مستودع GitHub الخاص بالمشروع — ثبّت الملف فوق النسخة السابقة دون فقدان إعداداتك.</p>
+  </main>
+</body>
+</html>
